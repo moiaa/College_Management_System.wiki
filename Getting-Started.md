@@ -33,7 +33,7 @@
 
 ### Шаг 1: Выберите модуль для разработки
 
-1. Откройте [Issues](https://github.com/your-org/college-management-system/issues) в репозитории
+1. Откройте [Issues](https://github.com/moiaa/College_Management_System2131/issues) в репозитории
 2. Найдите задачу с названием модуля (например, «Module: Gradebook»)
 3. Назначьте себя на задачу (Assign yourself)
 4. Напишите в комментариях название вашей команды
