@@ -1,6 +1,6 @@
 # 🔧 Работа с Git и GitHub
 
-Эта страница описывает, как 7 команд работают в одном репозитории, не мешая друг другу.
+Эта страница описывает, как 14 команд (7 модулей × backend и frontend) работают в одном репозитории, не мешая друг другу.
 
 ---
 
@@ -11,7 +11,7 @@
 ```
 main  ──●───────●───────●───────●──▶  (защищённая, только через PR)
          \       \       \       \
-          ● gradebook/…   ● schedule/…   ● curriculum/…   ...
+          ● gradebook-backend/…   ● gradebook-frontend/…   ● schedule-backend/…   ...
 ```
 
 `main` должен всегда оставаться рабочим: на каждый push и PR туда автоматически гоняются `pytest` и `flake8` (см. `.github/workflows/ci.yml`) — PR с падающими тестами или ошибками стиля мерджить нельзя.
@@ -20,18 +20,19 @@ main  ──●───────●───────●─────�
 
 ## 🌿 Именование веток
 
-Так как в репозитории одновременно работают 7 команд, у веток должен быть чёткий префикс — по названию модуля:
+Так как в репозитории одновременно работают 14 команд (на каждый модуль — backend- и frontend-команда), в префиксе ветки нужны и модуль, и роль:
 
 ```
-<модуль>/<короткое-описание-задачи>
+<модуль>-<backend|frontend>/<короткое-описание-задачи>
 ```
 
 Примеры:
-- `gradebook/grade-crud-endpoints`
-- `student-portal/login-page`
-- `admin-panel/user-management-ui`
+- `gradebook-backend/grade-crud-endpoints`
+- `gradebook-frontend/grades-table-ui`
+- `student-portal-frontend/login-page`
+- `admin-panel-backend/user-management-endpoints`
 
-Без этого при большом количестве веток невозможно понять, кто чем занимается.
+Без этого при 14 параллельно работающих командах невозможно понять, чья это ветка и что она трогает — backend или frontend того же модуля.
 
 ---
 
@@ -49,7 +50,7 @@ git pull origin main
 ### 2. Создайте ветку под свою задачу
 
 ```bash
-git checkout -b gradebook/grade-crud-endpoints
+git checkout -b gradebook-backend/grade-crud-endpoints
 ```
 
 ### 3. Работайте и коммитьте небольшими порциями
@@ -59,6 +60,8 @@ git add core/models.py modules/gradebook/router.py
 git commit -m "Добавить эндпоинт создания оценки"
 ```
 
+(Frontend-команда того же модуля работает так же, только в своей ветке `gradebook-frontend/...` и коммитит файлы из `frontend/gradebook/`.)
+
 **Правила хороших коммитов:**
 - Одно логическое изменение — один коммит (не «весь день работы одним коммитом»).
 - Сообщение — в повелительном наклонении, коротко: `Добавить...`, `Исправить...`, `Убрать...`.
@@ -67,7 +70,7 @@ git commit -m "Добавить эндпоинт создания оценки"
 ### 4. Отправьте ветку на GitHub
 
 ```bash
-git push origin gradebook/grade-crud-endpoints
+git push origin gradebook-backend/grade-crud-endpoints
 ```
 
 ### 5. Откройте Pull Request
@@ -93,7 +96,7 @@ git push origin gradebook/grade-crud-endpoints
 Если за время работы над задачей в `main` появились чужие изменения, подтяните их в свою ветку **до** открытия PR (или если CI показывает конфликт):
 
 ```bash
-git checkout gradebook/grade-crud-endpoints
+git checkout gradebook-backend/grade-crud-endpoints
 git fetch origin
 git merge origin/main
 ```
@@ -113,7 +116,7 @@ git merge origin/main
 ```bash
 git add <файл>
 git commit
-git push origin gradebook/grade-crud-endpoints
+git push origin gradebook-backend/grade-crud-endpoints
 ```
 
 ---
@@ -124,7 +127,8 @@ git push origin gradebook/grade-crud-endpoints
 - Не используйте `git push --force` в общих ветках — это стирает чужую историю.
 - Не коммитьте `college.db`, `.env`, `venv/` — для этого и существует `.gitignore`.
 - Не работайте несколько человек одновременно в одной ветке без координации — вы будете постоянно конфликтовать друг с другом.
-- Не игнорируйте красный CI, пытаясь "домержить и там разберёмся" — сломанный `main` тормозит все остальные 6 команд.
+- Не игнорируйте красный CI, пытаясь "домержить и там разберёмся" — сломанный `main` тормозит все остальные 13 команд.
+- Backend- и frontend-команда одного модуля не трогают файлы друг друга (`modules/<модуль>/` и `frontend/<модуль>/` соответственно) — если нужно что-то поменять на другой стороне (например, формат ответа API), договоритесь и обновите общее ТЗ модуля, а не правьте чужой код напрямую.
 
 ---
 
