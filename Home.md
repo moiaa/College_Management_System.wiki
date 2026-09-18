@@ -35,8 +35,9 @@
 1. **[🚀 Начало работы](Getting-Started)** — что уже готово в репозитории, как выбрать модуль и роль, как оформить команду и написать ТЗ.
 2. **[📥 Установка и настройка](Installation-Setup)** — Python, виртуальное окружение, зависимости, база данных, переменные окружения.
 3. **[🔧 Работа с Git и GitHub](Git-GitHub-Guide)** — модель веток (`<модуль>-backend/...` / `<модуль>-frontend/...`), коммиты, Pull Request, CI, разрешение конфликтов.
-4. **[📊 Система оценивания](Grading-System)** — как оценивается работа.
-5. **[❓ FAQ](FAQ)** — частые проблемы при установке и работе.
+4. **[🔌 API-контракт](API-Contract-Guide)** — что должен задокументировать backend, что нужно frontend'у и когда, с примером — обязательно, если вы никогда раньше не работали с API.
+5. **[📊 Система оценивания](Grading-System)** — как оценивается работа.
+6. **[❓ FAQ](FAQ)** — частые проблемы при установке и работе.
 
 Архитектура приложения (слои, как модуль подключается к API, как раздаётся frontend) подробно описана в репозитории: [`docs/architecture.md`](https://github.com/moiaa/College_Management_System/blob/main/docs/architecture.md). Рабочий пример модуля целиком (backend + frontend вместе) — в [`docs/examples/example_module/`](https://github.com/moiaa/College_Management_System/tree/main/docs/examples/example_module) и [`frontend/_example/`](https://github.com/moiaa/College_Management_System/tree/main/frontend/_example): запустите проект и откройте `http://127.0.0.1:8000/frontend/_example/`, чтобы увидеть весь путь от страницы до базы данных.
 
