@@ -34,12 +34,12 @@ git --version       # Должно быть 2.x
 
 3. Клонируйте репозиторий:
    ```bash
-   git clone https://github.com/your-org/college-management-system.git
+   git clone https://github.com/moiaa/College_Management_System.git
    ```
 
 4. Перейдите в папку проекта:
    ```bash
-   cd college-management-system
+   cd College_Management_System
    ```
 
 ### Вариант B: Download ZIP (только для просмотра)
@@ -87,7 +87,7 @@ pip install -r requirements.txt
 Это установит все необходимые библиотеки:
 - SQLAlchemy (работа с БД)
 - FastAPI (API)
-- PyJWT (аутентификация)
+- python-jose, passlib (аутентификация)
 - pytest (тесты)
 - и другие
 
@@ -156,7 +156,7 @@ flake8 .
 
 ## 📁 Структура проекта после установки
 
-* college-management-system/
+* College_Management_System/
 * ├── .env ← Ваши настройки (создаётся вручную)
 * ├── .git/ ← Git-данные (не редактировать!)
 * ├── .venv/ ← Виртуальное окружение
