@@ -125,6 +125,7 @@
 ### 4.2. Макеты / вайрфреймы
 
 [Ссылки на макеты]
+<img width="780" height="336" alt="image" src="https://github.com/user-attachments/assets/138b34ea-ab8c-4dc8-b003-cb27df62d0eb" />
 
 
 
