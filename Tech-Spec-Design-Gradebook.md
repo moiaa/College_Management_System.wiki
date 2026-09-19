@@ -124,7 +124,9 @@
 
 ### 4.2. Макеты / вайрфреймы
 
-[Ссылки на макеты (например, Figma) или эскизы экранов]
+[Ссылки на макеты]
+<img width="984" height="432" alt="image" src="https://github.com/user-attachments/assets/1a1d63ff-cb0f-4776-8a33-b7fc30760717" />
+
 
 ## 5. Критерии приёмки
 
