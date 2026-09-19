@@ -125,7 +125,7 @@
 ### 4.2. Макеты / вайрфреймы
 
 [Ссылки на макеты]
-<img width="984" height="432" alt="image" src="https://github.com/user-attachments/assets/1a1d63ff-cb0f-4776-8a33-b7fc30760717" />
+<img width="1920" height="840" alt="Gradebook — Электронный журнал" src="https://github.com/user-attachments/assets/a57e0c7c-c9f8-47b5-b3b9-733e3501a881" />
 
 
 ## 5. Критерии приёмки
